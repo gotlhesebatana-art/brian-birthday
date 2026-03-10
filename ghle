@@ -1,0 +1,583 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 25th Birthday Brian ❤️</title>
+  <style>
+    :root{
+      --bg1:#0f0c29;
+      --bg2:#302b63;
+      --bg3:#24243e;
+      --pink:#ff4d8d;
+      --soft:#ffd6e6;
+      --white:#ffffff;
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.16);
+      --shadow: rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--white);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      position:relative;
+    }
+
+    .glow{
+      position:absolute; width:520px; height:520px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.35), transparent 60%);
+      filter: blur(8px); z-index:0; top:-120px; left:-120px;
+      animation: float 7s ease-in-out infinite;
+    }
+    .glow2{
+      position:absolute; width:560px; height:560px;
+      background: radial-gradient(circle at 70% 70%, rgba(255,214,230,.25), transparent 65%);
+      filter: blur(10px); z-index:0; bottom:-160px; right:-160px;
+      animation: float 9s ease-in-out infinite reverse;
+    }
+    @keyframes float{
+      0%,100%{transform: translate(0,0)}
+      50%{transform: translate(18px, -14px)}
+    }
+
+    /* floating hearts */
+    .heart{
+      position:absolute;
+      width: 18px; height: 18px;
+      background: rgba(255,77,141,0.95);
+      transform: rotate(45deg);
+      top: 110%;
+      animation: rise linear infinite;
+      filter: drop-shadow(0 10px 18px rgba(255,77,141,.18));
+      z-index:0;
+    }
+    .heart::before, .heart::after{
+      content:""; position:absolute;
+      width: 18px; height: 18px;
+      background: rgba(255,77,141,0.95);
+      border-radius: 50%;
+    }
+    .heart::before{left:-9px; top:0;}
+    .heart::after{left:0; top:-9px;}
+    @keyframes rise{
+      0%{transform: translateY(0) rotate(45deg); opacity:0}
+      10%{opacity:1}
+      100%{transform: translateY(-140vh) rotate(45deg); opacity:0}
+    }
+
+    .card{
+      z-index:1;
+      width:min(860px, 100%);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 50px var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .spark{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.14), transparent 35%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.10), transparent 38%),
+        radial-gradient(circle at 40% 80%, rgba(255,214,230,.12), transparent 40%);
+      z-index:0; pointer-events:none;
+    }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:999px;
+      background: rgba(255,77,141,0.14);
+      border:1px solid rgba(255,77,141,0.35);
+      color: var(--soft);
+      font-weight:900; letter-spacing: .2px;
+      margin-bottom: 14px;
+    }
+
+    .title{
+      font-size: clamp(30px, 4.2vw, 54px);
+      line-height:1.08;
+      margin-bottom: 10px;
+      letter-spacing: .2px;
+    }
+    .title span{
+      color: var(--pink);
+      text-shadow: 0 0 18px rgba(255,77,141,.35);
+    }
+
+    .subtitle{
+      font-size: clamp(16px, 2.2vw, 20px);
+      opacity:.92;
+      margin-bottom: 18px;
+    }
+
+    .section{
+      margin-top: 14px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      z-index: 1;
+    }
+    .section h2{
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--soft);
+      letter-spacing: .2px;
+    }
+
+    .message{
+      font-size: clamp(15.5px, 2.1vw, 18px);
+      line-height:1.75;
+      opacity:.98;
+    }
+    .message strong{color: var(--soft)}
+
+    .quote{
+      margin-top: 12px;
+      padding-left: 14px;
+      border-left: 3px solid rgba(255,77,141,0.7);
+      opacity:.95;
+      font-style: italic;
+    }
+
+    .signature{
+      margin-top: 14px;
+      text-align: right;
+      font-weight: 900;
+      letter-spacing: .2px;
+      color: var(--soft);
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top: 16px;
+    }
+
+    button{
+      cursor:pointer;
+      border:none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight:900;
+      font-size: 15px;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-love{
+      background: linear-gradient(135deg, var(--pink), #ff7aa9);
+      color: #2b0b17;
+      box-shadow: 0 12px 28px rgba(255,77,141,.25);
+    }
+    .btn-love:hover{transform: translateY(-1px)}
+    .btn-love:active{transform: translateY(1px)}
+    .btn-copy{
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-outline{
+      background: rgba(255,214,230,0.10);
+      color: var(--soft);
+      border: 1px solid rgba(255,214,230,0.22);
+    }
+
+    .hidden{
+      display:none;
+      margin-top: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255,214,230,0.12);
+      border: 1px solid rgba(255,214,230,0.22);
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    /* 25 reasons */
+    .reasons{
+      display:none;
+      margin-top: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,0.14);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .reasons ol{
+      margin-left: 18px;
+      line-height: 1.65;
+      font-size: 16px;
+      opacity:.98;
+    }
+    .reasons li{ margin: 6px 0; }
+
+    /* Slideshow */
+    .slideshow{
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .slides{
+      display:flex;
+      transition: transform 450ms ease;
+      will-change: transform;
+    }
+    .slide{
+      min-width: 100%;
+      height: 380px;
+    }
+    .slide img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+    .nav{
+      position:absolute;
+      top:50%;
+      transform: translateY(-50%);
+      width:44px;
+      height:44px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 900;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      backdrop-filter: blur(6px);
+    }
+    .nav:hover{background: rgba(0,0,0,0.45)}
+    .prev{left: 10px;}
+    .next{right: 10px;}
+
+    .dots{
+      position:absolute;
+      left:0; right:0;
+      bottom: 10px;
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      padding: 6px 10px;
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.35);
+      cursor:pointer;
+      padding:0;
+    }
+    .dot.active{background: rgba(255,77,141,0.95); border-color: rgba(255,77,141,0.95);}
+
+    @media (max-width: 480px){
+      .slide{height: 320px;}
+    }
+
+    /* Song embed + overlay */
+    .song-wrap{display:grid; gap:12px;}
+    .song-links{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+      font-weight:800; opacity:.95;
+    }
+    .song-links a{
+      color: var(--soft);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255,214,230,0.5);
+    }
+    .song-links a:hover{border-bottom-style: solid;}
+
+    .yt-shell{
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      overflow:hidden;
+      background: rgba(255,255,255,0.06);
+    }
+    iframe{width:100%;height:100%;border:0}
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55));
+      z-index: 3;
+      padding: 18px;
+      text-align:center;
+    }
+    .overlay-inner{
+      max-width: 520px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+    .overlay-title{
+      font-weight: 1000;
+      font-size: 18px;
+      color: var(--soft);
+      margin-bottom: 8px;
+    }
+    .overlay-text{
+      opacity:.92;
+      line-height: 1.55;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+    }
+    .btn-play{
+      background: linear-gradient(135deg, var(--pink), #ff7aa9);
+      color:#2b0b17;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 1000;
+      box-shadow: 0 12px 28px rgba(255,77,141,.25);
+    }
+
+    .footer{
+      margin-top: 16px;
+      opacity:.85;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow"></div>
+  <div class="glow2"></div>
+
+  <!-- hearts -->
+  <div class="heart" style="left:8%; animation-duration: 9s; animation-delay: 0s;"></div>
+  <div class="heart" style="left:18%; animation-duration: 11s; animation-delay: 1s; opacity:.75;"></div>
+  <div class="heart" style="left:32%; animation-duration: 10s; animation-delay: 2s;"></div>
+  <div class="heart" style="left:48%; animation-duration: 12s; animation-delay: .5s; opacity:.8;"></div>
+  <div class="heart" style="left:62%; animation-duration: 9.5s; animation-delay: 1.8s;"></div>
+  <div class="heart" style="left:74%; animation-duration: 13s; animation-delay: 2.3s; opacity:.7;"></div>
+  <div class="heart" style="left:88%; animation-duration: 10.5s; animation-delay: .8s;"></div>
+
+  <main class="card">
+    <div class="spark"></div>
+
+    <div class="badge">🎂 Birthday Love Page</div>
+
+    <h1 class="title">Happy <span>25th</span> Birthday, <span>Brian</span> ❤️</h1>
+
+    <p class="subtitle">
+      To the man who holds my heart — <strong>Brian</strong> 🥰
+    </p>
+
+    <section class="section" id="message">
+      <h2>My Message to You 💌</h2>
+      <p class="message">
+        Happy 25th birthday, my love, <strong>Brian</strong>. Every day with you feels like a gift, but today I get to celebrate
+        the incredible man who holds my heart so effortlessly. Our first kiss was my first… and it honestly felt like heaven —
+        a moment I’ll never forget. I was so scared when I went on a date with you, but the way you were so gentle and
+        reassuring changed everything… and I fell in love with you that day, on the spot — and I’ve been in love ever since.
+        <br><br>
+        <strong>Bby, I love you</strong> — more than words can ever explain. Thank you for being you, for loving me so beautifully,
+        and for making me feel safe, chosen, and adored. I’m so grateful I get to do life with you. 💖
+      </p>
+
+      <p class="quote">“You are my favorite place to be.”</p>
+      <div class="signature">Love, Module🫠</div>
+
+      <div class="actions">
+        <button class="btn-love" onclick="revealSurprise()">Tap for a surprise 💝</button>
+        <button class="btn-outline" onclick="toggleReasons()">25 reasons I love you 💗</button>
+        <button class="btn-copy" onclick="copyText()">Copy message</button>
+      </div>
+
+      <div class="hidden" id="surprise">
+        Brian… if I had one wish, it would be to relive that day I fell for you — over and over — and still choose you every time. 💗
+      </div>
+
+      <div class="reasons" id="reasons">
+        <h2 style="margin-bottom:10px;">25 Reasons I Love You 🥹💖</h2>
+        <ol>
+          <li>The way you make me feel safe, even without saying a word.</li>
+          <li>Your smile — it fixes my mood instantly.</li>
+          <li>How you listen to me like my feelings truly matter.</li>
+          <li>Your calm energy when I’m nervous.</li>
+          <li>The way you treat me gently and with respect.</li>
+          <li>How you make ordinary moments feel special.</li>
+          <li>Your effort — you don’t just talk, you show up.</li>
+          <li>How you make me laugh until I forget everything else.</li>
+          <li>The way you look at me like I’m your favorite person.</li>
+          <li>Your patience with me.</li>
+          <li>Your ambition — it inspires me.</li>
+          <li>The way you comfort me when I’m overwhelmed.</li>
+          <li>How you remember the little things about me.</li>
+          <li>Your honesty — it makes me trust you deeply.</li>
+          <li>The way you support me and believe in me.</li>
+          <li>How you make love feel easy and real.</li>
+          <li>The way you protect my heart.</li>
+          <li>Your kindness to others — it’s so attractive.</li>
+          <li>How you make me feel chosen, every time.</li>
+          <li>Your hugs… they feel like home.</li>
+          <li>The way you make me want to be a better person.</li>
+          <li>How you’re still my favorite thought.</li>
+          <li>The way you turned my fear into love on that date.</li>
+          <li>Because my first kiss being with you felt like heaven.</li>
+          <li>Because loving you is one of my best decisions.</li>
+        </ol>
+        <p class="footer">Tip: You can edit any reason to make it more personal (inside jokes, places, nicknames) ✨</p>
+      </div>
+    </section>
+
+    <!-- PHOTO SLIDESHOW -->
+    <section class="section" id="photos">
+      <h2>Us 🫶</h2>
+      <p class="message" style="opacity:.92; margin-bottom:10px;">A little memory of us — my favorite kind of moments. 💗</p>
+
+      <div class="slideshow" aria-label="Photo slideshow">
+        <div class="slides" id="slides">
+          <!-- Put your photos in an /images folder with these names -->
+          <div class="slide">images/us-1.jpg</div>
+          <div class="slide">images/us-2.jpg</div>
+          <div class="slide">images/us-3.jpg</div>
+        </div>
+
+        <button class="nav prev" type="button" aria-label="Previous photo" onclick="prevSlide()">❮</button>
+        <button class="nav next" type="button" aria-label="Next photo" onclick="nextSlide()">❯</button>
+
+        <div class="dots" role="tablist" aria-label="Slideshow dots">
+          <button type="button" class="dot" aria-label="Go to photo 1" onclick="goToSlide(0)"></button>
+          <button type="button" class="dot" aria-label="Go to photo 2" onclick="goToSlide(1)"></button>
+          <button type="button" class="dot" aria-label="Go to photo 3" onclick="goToSlide(2)"></button>
+        </div>
+      </div>
+
+      <p class="footer" style="margin-top:10px;">Tap the arrows (or dots) to slide through our moments ✨</p>
+    </section>
+
+    <!-- SONG SECTION -->
+    <section class="section">
+      <h2>Our Song 🎶</h2>
+
+      <div class="song-wrap">
+        <div class="song-links">
+          “<strong>Alone With You</strong>” by <strong>Arz</strong> —
+          <a href="https://www.youtube.com/watch?v=bc3w27ZSTMI" target="_blank" rel="noopener">YouTube</a>
+          ·
+          <a href="https://open.spotify.com/track/7AK01WpnqURCRFbOX4LOHa" target="_blank" rel="noopener">Spotify</a>
+        </div>
+
+        <div class="yt-shell">
+          <!-- Start muted autoplay (most reliable) -->
+          https://www.youtube.com/embed/bc3w27ZSTMI?autoplay=1&mute=1&playsinline=1&rel=0
+          </iframe>
+
+          <!-- Overlay: user taps to play WITH SOUND -->
+          <div class="overlay" id="overlay">
+            <div class="overlay-inner">
+              <div class="overlay-title">Press play for sound 💞</div>
+              <div class="overlay-text">
+                Phones usually block autoplay with sound. Tap below and it will play out loud — just for you and me.
+              </div>
+              <button class="btn-play" onclick="playWithSound()">▶ Play with sound</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="footer">
+          If sound still doesn’t play (some iPhones are strict), open it directly on YouTube from the link above. 💗
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function revealSurprise(){
+      const box = document.getElementById('surprise');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function toggleReasons(){
+      const box = document.getElementById('reasons');
+      box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+      if(box.style.display === 'block'){
+        box.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    }
+
+    function copyText(){
+      const text = document.getElementById('message').innerText;
+      navigator.clipboard.writeText(text).then(()=> alert('Copied! 💖'))
+      .catch(()=> alert('Couldn’t copy automatically — try selecting the text and copying.'));
+    }
+
+    function playWithSound(){
+      const iframe = document.getElementById('ytplayer');
+      // Replace src on click to start with sound (user interaction)
+      iframe.src = 'https://www.youtube.com/embed/bc3w27ZSTMI?autoplay=1&mute=0&playsinline=1&rel=0';
+      const overlay = document.getElementById('overlay');
+      overlay.style.display = 'none';
+    }
+
+    // Slideshow
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function updateSlides(){
+      const slides = document.getElementById('slides');
+      if(!slides) return;
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function goToSlide(i){
+      const total = document.querySelectorAll('#slides .slide').length;
+      currentSlide = (i + total) % total;
+      updateSlides();
+      restartAuto();
+    }
+
+    function nextSlide(){
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide(){
+      goToSlide(currentSlide - 1);
+    }
+
+    function restartAuto(){
+      if(slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(nextSlide, 4500);
+    }
+
+    window.addEventListener('load', () => {
+      updateSlides();
+      restartAuto();
+    });
+  </script>
+</body>
+</html>
